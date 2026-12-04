@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satvik Singh Projects</title>
+<meta name="description" content="Apps and projects by Satvik Singh: a VLC redesign, a macOS timelapse camera, an iPhone habit counter, a Verilog elevator controller and Android apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal studio page, confident and technical, in the style the person pointed to
+   IDEA   a product line-up sheet: one ruled grid, every app a numbered bay with its own colour
+   PICTURE the hero icon shelf, then each card's own screenshot or drawn screen
+   COLOUR near-black ground with hairline rules, white ink, one accent per project (orange, teal, green, blue, violet, yellow)
+   TYPE   Geist for display and text, Geist Mono for labels and chips
+   LAYOUT laptop: hero over icon shelf, 2-column card grid, side index; phone: one column, index hidden */
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#111114;--line:#24242a;--line2:#33333b;--ink:#f2f2f4;--dim:#9a9aa3;--faint:#62626b;--accent:#ff8a2a;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:stretch;height:56px}
+.logo{display:grid;place-items:center;width:56px;border-right:1px solid var(--line);text-decoration:none}
+.logo span{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--bg);font:700 13px/1 var(--mono);letter-spacing:-.02em}
+.links{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.links a{display:flex;align-items:center;padding:0 18px;text-decoration:none;color:var(--dim);white-space:nowrap}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.links a.on{color:var(--bg);background:var(--ink);margin:14px 6px;padding:0 10px;border-radius:2px}
+.cta{display:flex;align-items:center;padding:0 22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;white-space:nowrap}
+.cta:hover{background:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.crumb{padding:16px 28px;border-bottom:1px solid var(--line);color:var(--faint)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hero-text{padding:clamp(32px,5vw,72px) 28px;border-right:1px solid var(--line)}
+.kicker{color:var(--dim);margin:0 0 18px}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.035em;margin:0 0 24px;font-weight:600;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--dim);font-size:18px;max-width:34em;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:3px;text-decoration:none;font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--dim)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:16px;height:16px;flex:none}
+.note{margin:22px 0 0;color:var(--faint);font-size:14px}
+.note a{color:var(--dim)}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:26px;border:1px solid var(--line);width:max-content;max-width:100%}
+.share>*{padding:10px 14px;border-right:1px solid var(--line);color:var(--dim);text-decoration:none;background:none;border-top:0;border-bottom:0;border-left:0;cursor:pointer;min-height:40px}
+.share>*:last-child{border-right:0}
+.share>span{color:var(--faint)}
+.share a:hover,.share button:hover{color:var(--ink)}
+
+/* icon shelf */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:28px 18px;padding:40px 28px;background:radial-gradient(120% 90% at 70% 10%,#1a1a20,transparent 70%)}
+.shelf a{display:grid;justify-items:center;gap:10px;text-decoration:none;color:var(--dim)}
+.shelf a:hover .ic{transform:translateY(-4px)}
+.shelf .mono{font-size:11px;text-align:center}
+.ic{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;transition:transform .25s;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 24px rgba(0,0,0,.45);overflow:hidden}
+.ic img{width:100%;height:100%;object-fit:cover}
+.ic svg{width:62%;height:62%}
+.ic.cone{background:linear-gradient(160deg,#2a1d12,#120c08)}
+.ic.cone img{width:70%;height:70%;object-fit:contain}
+
+/* lineup */
+.sec-head{display:flex;justify-content:space-between;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.card:nth-child(odd){border-right:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;color:var(--faint)}
+.num{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 6px;background:var(--c);color:#0b0b0d;font:600 12.5px/1 var(--mono)}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+.shot>img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.shot>svg{position:absolute;inset:0;width:100%;height:100%}
+.body{position:relative;padding:58px 22px 24px;display:flex;flex-direction:column;flex:1}
+.body .ic{position:absolute;top:-42px;left:22px;width:76px;height:76px;border-radius:18px}
+h3{font-size:clamp(30px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;font-weight:600}
+h3 span{color:var(--c)}
+.body p{color:var(--dim);margin:0 0 18px;max-width:36em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.tags li{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line2);color:var(--dim)}
+.tags li.st{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.explore{margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--ink);width:max-content}
+.explore:hover{color:var(--c)}
+.explore.off{color:var(--faint)}
+.more{display:flex;flex-wrap:wrap;gap:6px 22px}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.princ div{padding:28px 22px 32px;border-right:1px solid var(--line)}
+.princ div:last-child{border-right:0}
+.princ b{display:block;font-size:20px;letter-spacing:-.02em;margin:14px 0 8px;font-weight:600}
+.princ p{margin:0;color:var(--dim);font-size:15.5px}
+.princ .mono{color:var(--accent)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.contact>div{padding:clamp(32px,5vw,64px) 28px}
+.contact>div:first-child{border-right:1px solid var(--line)}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;letter-spacing:-.03em;margin:0 0 16px;font-weight:600}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
+.rows a:first-child{border-top:1px solid var(--line)}
+.rows a:hover .mono{color:var(--accent)}
+.rows .mono{color:var(--faint)}
+.rows span:first-child{font-size:20px;letter-spacing:-.01em}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 28px;color:var(--faint)}
+
+/* side index */
+.index{position:fixed;right:22px;bottom:34px;z-index:10;display:grid;justify-items:end;gap:2px;pointer-events:none}
+.index a{pointer-events:auto;text-decoration:none;font:600 clamp(15px,1.4vw,20px)/1.1 "Geist",sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--faint);transition:color .2s,font-size .2s}
+.index a.on{color:var(--ink);font-size:clamp(22px,2.2vw,32px)}
+.index .pct{margin-top:10px;color:var(--faint);font:500 11.5px/1 var(--mono)}
+.rail{position:fixed;right:0;top:56px;bottom:0;width:10px;border-left:1px solid var(--line);z-index:9}
+.rail i{position:absolute;left:-1px;width:3px;background:var(--accent);top:0;height:0}
+@media (max-width:1400px){.index,.rail{display:none}}
+
+@media (max-width:900px){
+ .hero,.contact{grid-template-columns:minmax(0,1fr)}
+ .hero-text,.contact>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+ .shelf{grid-template-columns:repeat(6,minmax(0,1fr));padding:26px 16px;gap:14px 10px}
+ .ic{width:58px;height:58px;border-radius:14px}
+ .princ{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .princ div:nth-child(2){border-right:0}
+ .princ div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:700px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .card:nth-child(odd){border-right:0}
+ .links a:not(.on){display:none}
+ .crumb,.sec-head,.hero-text,.contact>div,footer .wrap{padding-left:16px;padding-right:16px}
+ .bar{padding:12px 16px}.body{padding:50px 16px 22px}.body .ic{left:16px}
+ .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .shelf .mono{font-size:10.5px}
+ .princ{grid-template-columns:minmax(0,1fr)}
+ .princ div{border-right:0;border-bottom:1px solid var(--line)}
+ .princ div:last-child{border-bottom:0}
+ .share>span{display:none}
+ .sec-head span+span{display:none}
+ .cta{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Satvik Singh, home"><span>SS</span></a>
+    <div class="links mono">
+      <a class="on" href="#projects">Projects</a>
+      <a href="#lineup">Lineup</a>
+      <a href="#how">How I build</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="cta mono" href="https://github.com/satvik1808">GitHub</a>
+  </div>
+</nav>
+
+<main id="top">
+<section id="projects" data-name="Projects">
+  <div class="wrap">
+    <div class="crumb mono">01 / Projects</div>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="kicker mono">Satvik Singh · Six projects · Mostly open source</p>
+        <h1>Apps I wished I had. <em>So I built them.</em></h1>
+        <p class="lede">A media player, a timelapse camera, a habit counter, an elevator controller in Verilog, and two Android apps. Native on every platform: Python and Qt on the desktop, Swift on Apple, Kotlin on Android.</p>
+        <div class="btns">
+          <a class="btn solid" href="https://github.com/satvik1808/vlc-redesign/releases/latest">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg>
+            Get VLC Redesign</a>
+          <a class="btn" href="https://github.com/satvik1808">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+            Browse on GitHub</a>
+          <a class="btn" href="https://x.com/SatvikS69062678">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M12.2 1.5h2.2L9.6 7l5.6 7.5h-4.4L7.4 10 3.4 14.5H1.2l5.1-5.9L.9 1.5h4.5l3.1 4.1 3.7-4.1Zm-.8 11.7h1.2L4.7 2.7H3.4l8 10.5Z"/></svg>
+            Follow on X</a>
+        </div>
+        <p class="note">Latest release: <a href="https://github.com/satvik1808/vlc-redesign/releases/tag/v0.1.9">VLC Redesign 0.1.9</a>, for Apple Silicon Macs. It now updates itself.</p>
+        <div class="share mono">
+          <span>Share</span>
+          <button type="button" id="copy">Copy link</button>
+          <a id="sx" href="https://x.com/intent/post?text=Apps%20by%20Satvik%20Singh">X</a>
+          <a id="sr" href="https://www.reddit.com/submit?title=Apps%20by%20Satvik%20Singh">Reddit</a>
+          <a id="sl" href="https://www.linkedin.com/sharing/share-offsite/">LinkedIn</a>
+        </div>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </div>
+</section>
+
+<section id="lineup" data-name="Lineup">
+  <div class="wrap">
+    <div class="sec-head mono"><span>02 / The lineup</span><span>Desktop · Apple · Android · Hardware</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="how" data-name="How I build">
+  <div class="wrap">
+    <div class="sec-head mono"><span>03 / How I build</span><span>Four habits</span></div>
+    <div class="princ">
+      <div><span class="mono">01</span><b>Start from a real want</b><p>Every project here began as something I wanted to use myself, then got finished properly.</p></div>
+      <div><span class="mono">02</span><b>Native on each platform</b><p>SwiftUI and WidgetKit on Apple, Jetpack Compose on Android, Qt on the desktop.</p></div>
+      <div><span class="mono">03</span><b>Ship real builds</b><p>Installers, disk images and APKs people can run, not only a repo and a screenshot.</p></div>
+      <div><span class="mono">04</span><b>Open by default</b><p>The code is on GitHub so anyone can read it, build it or borrow from it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" data-name="Contact">
+  <div class="wrap">
+    <div class="sec-head mono"><span>04 / Contact</span><span>Say hi</span></div>
+    <div class="contact">
+      <div>
+        <h2>Try something, then tell me what broke.</h2>
+        <p class="lede" style="margin:0">Issues and pull requests are welcome on any public repo. For anything else, X is the fastest way to reach me.</p>
+      </div>
+      <div class="rows">
+        <a href="https://github.com/satvik1808"><span>GitHub</span><span class="mono">@satvik1808 ↗</span></a>
+        <a href="https://x.com/SatvikS69062678"><span>X</span><span class="mono">@SatvikS69062678 ↗</span></a>
+        <a href="https://github.com/satvik1808/vlc-redesign/issues"><span>Report a VLC Redesign bug</span><span class="mono">Issues ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap mono"><span>© 2026 Satvik Singh</span><span>VLC is a trademark of VideoLAN. VLC Redesign is not affiliated with VideoLAN.</span></div></footer>
+
+<div class="index" aria-hidden="true" id="index"></div>
+<div class="rail" aria-hidden="true"><i id="railfill"></i></div>
+
+<script>
+{
+const P = [
+  {id:"vlc", c:"#ff8a2a", a:"VLC ", b:"Redesign", cat:"Desktop media player", icon:"cone",
+   text:"A new interface for VLC built from a community Figma concept, running on VLC's own engine so it plays everything VLC plays. Overlay panels, a wedge volume control, and in-app updates.",
+   tags:[["Released 0.1.9",1],["Auto-update",1],"macOS","Windows","Python · Qt"],
+   shot:{img:"img/vlc.jpg", alt:"VLC Redesign window with the settings panel open"},
+   links:[["Explore VLC Redesign","https://github.com/satvik1808/vlc-redesign"],["Download","https://github.com/satvik1808/vlc-redesign/releases/latest"]]},
+  {id:"tl", c:"#3fd0c9", a:"Timelapse ", b:"Cam", cat:"macOS camera app", icon:"tl",
+   text:"Records your camera as a timelapse or a normal video. One frame every 1 second to 5 minutes, played back at 24, 30 or 60 fps, with a live preview in the menu bar and a Liquid Glass look on macOS 26.",
+   tags:[["Working build",1],"macOS 14+","SwiftUI","HEVC · H.264"],
+   shot:{draw:"frames"},
+   links:[["Explore Timelapse Cam","https://github.com/satvik1808/TimelapseCam"]]},
+  {id:"no", c:"#7ee07a", a:"", b:"Notches", cat:"iPhone app + widget", icon:"notch",
+   text:"Counts good days toward 1000. One notch is a day with five hours of real work and an hour of training. Streaks, a 1000-day calendar, and a widget that notches today without opening the app.",
+   tags:[["In development",1],"iOS 17+","SwiftUI","WidgetKit"],
+   shot:{draw:"blocks"},
+   links:[["Private repo for now",""]]},
+  {id:"el", c:"#4d8dff", a:"Elevator ", b:"Coordinator", cat:"Verilog RTL + web sim", icon:"lift",
+   text:"A two-car, eight-floor elevator system in Verilog with a central hall-call dispatcher. The website runs a cycle-accurate model of the same RTL and can replay the Icarus Verilog trace.",
+   tags:[["Course project",1],"Verilog","Icarus","JavaScript"],
+   shot:{img:"img/elevator.jpg", alt:"Elevator Coordinator website replaying a Verilog simulation"},
+   links:[["Explore the project","https://github.com/satvik1808/dsco-project"]]},
+  {id:"su", c:"#b896ff", a:"", b:"Sudoku", cat:"Android game", icon:"grid",
+   text:"A Sudoku game with its own puzzle generator, a stats screen, a theme builder for custom colours, and haptic feedback on every move.",
+   tags:[["Playable",1],"Android","Kotlin","Jetpack Compose"],
+   shot:{draw:"sudoku"},
+   links:[["Explore Sudoku","https://github.com/satvik1808/SudokuApp"]]},
+  {id:"in", c:"#f4cf3d", a:"Infinite ", b:"Notes", cat:"Android handwriting", icon:"pen",
+   text:"Handwritten notes on a canvas that never ends. Pan and zoom freely, keep notes in folders, and write with a stylus or a finger. Recent work: smoother lines with many strokes on screen.",
+   tags:[["In development",1],"Android","Kotlin","Compose canvas"],
+   shot:{draw:"ink"},
+   links:[["Explore Infinite Notes","https://github.com/satvik1808/andoid-ntoes"]]},
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+const ICONS = {
+  cone: '<img src="img/vlc-cone.png" alt="">',
+  tl: '<img src="img/timelapse-icon.png" alt="">',
+  notch: '<svg viewBox="0 0 40 40" fill="none" stroke="#0b0b0d" stroke-width="3.4" stroke-linecap="round"><path d="M8 9v22M15 9v22M22 9v22M29 9v22"/><path d="M5 27 34 13"/></svg>',
+  lift: '<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><rect x="7" y="6" width="26" height="28" rx="2"/><path d="M20 6v28"/><path d="M11 17l3-4 3 4M23 23l3 4 3-4" stroke-linecap="round"/></svg>',
+  grid: '<svg viewBox="0 0 40 40"><g fill="none" stroke="#1b1230" stroke-width="2"><rect x="6" y="6" width="28" height="28" rx="3"/><path d="M15.3 6v28M24.7 6v28M6 15.3h28M6 24.7h28"/></g><g fill="#1b1230" font-family="Geist,sans-serif" font-weight="700" font-size="7" text-anchor="middle"><text x="10.6" y="13.4">5</text><text x="20" y="22.8">9</text><text x="29.4" y="32.2">3</text></g></svg>',
+  pen: '<svg viewBox="0 0 40 40" fill="none" stroke="#1f1a05" stroke-width="3" stroke-linecap="round"><path d="M6 28c4-8 7-12 9-10s-3 9 1 9 6-12 10-12 1 9 5 9 3-3 3-3"/></svg>',
+};
+const ICBG = {cone:"", tl:"", notch:"background:#7ee07a", lift:"background:linear-gradient(160deg,#4d8dff,#1d4fc2)", grid:"background:#b896ff", pen:"background:#f4cf3d"};
+const icon = p => `<div class="ic ${p.icon==="cone"?"cone":""}" style="${ICBG[p.icon]}">${ICONS[p.icon]}</div>`;
+
+/* drawn screens for projects without a screenshot */
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+const DRAW = {
+  frames(c){ // a strip of timelapse frames, day to night
+    const r=rnd(7), n=8, cols=["#8fd3ff","#a5dcff","#ffd59a","#ffb07a","#ff8a6a","#b96aa8","#4a4a8f","#1b2350"];
+    let g="";
+    for(let i=0;i<n;i++){
+      const x=4+i*24, sky=cols[i], sun=i<6, sy=30+i*7;
+      g+=`<g><rect x="${x}" y="22" width="22" height="58" rx="1.5" fill="${sky}"/>`+
+         (sun?`<circle cx="${x+11}" cy="${sy}" r="4.5" fill="#fff6d8"/>`:`<circle cx="${x+15}" cy="34" r="2.6" fill="#e8e8ff"/>`)+
+         `<path d="M${x} 66 q6 -8 11 -3 t11 -2 V80 H${x}Z" fill="${i<6?"#2f5d4a":"#121a2a"}"/>`+
+         `<rect x="${x}" y="72" width="22" height="8" fill="#0e1612" opacity=".55"/></g>`;
+    }
+    let holes="";for(let i=0;i<24;i++){holes+=`<rect x="${3+i*8.1}" y="15" width="4" height="3" rx=".6" fill="#2a2a30"/><rect x="${3+i*8.1}" y="84" width="4" height="3" rx=".6" fill="#2a2a30"/>`}
+    return `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice"><rect width="200" height="100" fill="#0e0f12"/><rect x="0" y="12" width="200" height="78" fill="#18181d"/>${holes}${g}
+      <text x="100" y="99" fill="#62626b" font-family="Geist Mono,monospace" font-size="4" text-anchor="middle" letter-spacing=".4">1 FRAME / 60 S  →  30 FPS</text></svg>`;
+  },
+  blocks(c){ // 1000 notch blocks, 40 x 25
+    const r=rnd(11); let s="", k=0;
+    for(let y=0;y<25;y++)for(let x=0;x<40;x++,k++){
+      const done=k<214 && r()>0.12, today=k===214;
+      s+=`<rect x="${20+x*4}" y="${12+y*3.1}" width="3.1" height="2.4" rx=".5" fill="${today?"#fff":done?c:"#22262a"}"/>`;
+    }
+    return `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice"><rect width="200" height="100" fill="#0d110d"/>${s}</svg>`;
+  },
+  sudoku(c){
+    const sol="534678912672195348198342567859761423426853791713924856961537284287419635345286179";
+    const r=rnd(5); let t="";
+    const X=60,Y=8,S=9.3;
+    for(let i=0;i<81;i++){const row=i/9|0,col=i%9; const show=r()>.42; const sel=row===4&&col===4;
+      if(sel)t+=`<rect x="${X+col*S}" y="${Y+row*S}" width="${S}" height="${S}" fill="${c}" opacity=".35"/>`;
+      if(show||sel)t+=`<text x="${X+col*S+S/2}" y="${Y+row*S+S*0.7}" fill="${show?"#e9e4f7":c}" font-family="Geist,sans-serif" font-size="5.4" font-weight="${show?500:700}" text-anchor="middle">${sol[i]}</text>`;}
+    let l="";for(let i=0;i<=9;i++){const w=i%3?0.25:0.8;l+=`<path d="M${X+i*S} ${Y}v${9*S}M${X} ${Y+i*S}h${9*S}" stroke="${i%3?"#3a3448":"#8c80a8"}" stroke-width="${w}"/>`}
+    return `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice"><rect width="200" height="100" fill="#141119"/>${t}${l}</svg>`;
+  },
+  ink(c){
+    let dots="";for(let y=6;y<100;y+=7)for(let x=4;x<200;x+=7)dots+=`<circle cx="${x}" cy="${y}" r=".45" fill="#3a382c"/>`;
+    return `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice"><rect width="200" height="100" fill="#13120d"/>${dots}
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 30c3-6 6-9 8-6s-4 10 0 10 5-9 8-9 0 8 4 8 4-6 6-6 1 5 4 5" stroke="#f1ead2" stroke-width="1.4"/>
+        <path d="M74 31c2-4 6-7 7-3s-3 6 1 6 4-5 7-4-1 4 2 4" stroke="#f1ead2" stroke-width="1.4"/>
+        <path d="M24 46h62" stroke="${c}" stroke-width="2.2" opacity=".85"/>
+        <path d="M28 58c4-3 9-3 12 0s9 3 13 0 9-3 13 0" stroke="#f1ead2" stroke-width="1.2"/>
+        <rect x="122" y="22" width="48" height="30" rx="3" stroke="#f1ead2" stroke-width="1.2"/>
+        <path d="M128 44l8-10 7 7 6-5 12 9" stroke="${c}" stroke-width="1.4"/>
+        <path d="M110 70c10 6 26 6 36-2" stroke="#f1ead2" stroke-width="1.2"/><path d="M142 66l5 2-3 4" stroke="#f1ead2" stroke-width="1.2"/>
+        <circle cx="60" cy="80" r="7" stroke="${c}" stroke-width="1.4"/>
+      </g></svg>`;
+  },
+};
+
+document.getElementById("shelf").innerHTML = P.map(p =>
+  `<a href="#${p.id}">${icon(p)}<span class="mono">${esc(p.a+p.b)}</span></a>`).join("");
+
+document.getElementById("grid").innerHTML = P.map((p,i) => {
+  const shot = p.shot.img ? `<img src="${p.shot.img}" alt="${esc(p.shot.alt)}" loading="lazy">` : DRAW[p.shot.draw](p.c);
+  const tags = p.tags.map(t => Array.isArray(t) ? `<li class="st">${esc(t[0])}</li>` : `<li>${esc(t)}</li>`).join("");
+  const links = p.links.map(([label,url]) => url
+    ? `<a class="explore mono" href="${url}">${esc(label)} ↗</a>`
+    : `<span class="explore mono off">${esc(label)}</span>`).join("");
+  return `<article class="card" id="${p.id}" style="--c:${p.c}">
+    <div class="bar mono"><span class="num">${String(i+1).padStart(2,"0")}</span><span>${esc(p.cat)}</span></div>
+    <div class="shot">${shot}</div>
+    <div class="body">${icon(p)}
+      <h3>${esc(p.a)}<span>${esc(p.b)}</span></h3>
+      <p>${esc(p.text)}</p>
+      <ul class="tags">${tags}</ul>
+      <div class="more">${links}</div>
+    </div></article>`;
+}).join("");
+
+/* share links use the page's own address */
+const here = location.href.split("#")[0];
+const u = encodeURIComponent(here), t = encodeURIComponent("Apps by Satvik Singh");
+document.getElementById("sx").href = `https://x.com/intent/post?text=${t}&url=${u}`;
+document.getElementById("sr").href = `https://www.reddit.com/submit?url=${u}&title=${t}`;
+document.getElementById("sl").href = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
+const copyBtn = document.getElementById("copy");
+copyBtn.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(here); copyBtn.textContent = "Copied"; }
+  catch (e) { copyBtn.textContent = "Copy failed"; }
+  setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
+});
+
+/* side index + nav highlight + scroll progress */
+const secs = [...document.querySelectorAll("main section")];
+const idx = document.getElementById("index");
+idx.innerHTML = secs.map(s => `<a href="#${s.id}">${esc(s.dataset.name)}</a>`).join("") + `<span class="pct" id="pct">0%</span>`;
+const idxLinks = [...idx.querySelectorAll("a")], navLinks = [...document.querySelectorAll(".links a")];
+const pct = document.getElementById("pct"), fill = document.getElementById("railfill");
+function onScroll(){
+  const y = scrollY + innerHeight * 0.35;
+  let cur = 0; secs.forEach((s,i) => { if (s.offsetTop <= y) cur = i; });
+  idxLinks.forEach((a,i) => a.classList.toggle("on", i === cur));
+  navLinks.forEach((a,i) => a.classList.toggle("on", i === cur));
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+  pct.textContent = String(Math.round(p * 100)).padStart(3, "0") + " %";
+  fill.style.height = (p * 100) + "%";
+}
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", onScroll);
+onScroll();
+}
+</script>
+</body>
+</html>
